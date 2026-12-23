@@ -1,0 +1,73 @@
+.more {
+  scroll-margin-top: var(--header-h);
+}
+.moreGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+.moreGrid > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  justify-items: start;
+}
+.moreTitle {
+  font-size: 34px;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+.moreText {
+  font-size: 17px;
+  line-height: 1.5;
+  max-width: 32em;
+}
+.cases {
+  list-style: none;
+  border-top: 1px solid var(--ink);
+}
+.case {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  min-height: 64px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+}
+.caseTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.case:hover .caseTitle {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+@media (min-width: 1024px) {
+  .moreGrid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+  }
+  .moreGrid > div {
+    grid-column: 1 / span 5;
+  }
+  .cases {
+    grid-column: 7 / span 6;
+  }
+  .moreTitle {
+    font-size: 48px;
+    line-height: 1.02;
+  }
+}
+
+/* Under 360px (a phone at 200% zoom is 180-195 CSS px): the longest word fits. */
+@media (max-width: 359px) {
+  .moreTitle {
+    font-size: clamp(19px, 10.5vw, 34px);
+  }
+}

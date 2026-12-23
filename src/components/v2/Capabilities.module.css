@@ -1,0 +1,74 @@
+.section {
+  scroll-margin-top: var(--header-h);
+}
+.title {
+  margin: 10px 0 28px;
+  font-size: 34px;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+}
+.grid {
+  list-style: none;
+  display: grid;
+  gap: 16px;
+}
+.card {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+}
+.cardTitle {
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+.products {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  padding-top: 4px;
+}
+.products a {
+  font-weight: 650;
+}
+.purpose {
+  display: block;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.techs {
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.techsLabel {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--muted);
+  margin-right: 6px;
+}
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .title {
+    font-size: 48px;
+    line-height: 1.02;
+  }
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap);
+  }
+}

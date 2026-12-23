@@ -1,0 +1,22 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.900
+1 · A question the handbook can answer. The first sample question asks how many days are allowed to submit an expense claim. The ranker picks Expense policy §2.1 and shows the quoted passage with the matching words highlighted.
+
+2
+00:00:03.900 --> 00:00:08.100
+2 · Who approves a new supplier?. For “Who approves a new supplier?” the answer comes from Supplier onboarding §2: Finance approves a new supplier only after procurement verifies the bank details by phone.
+
+3
+00:00:08.100 --> 00:00:13.000
+3 · A question the corpus cannot answer. Asked for the travel budget of a 2027 leadership offsite, the closest passage covers one of five question terms. The gate refuses to answer, shows that closest passage and explains why it fell short.
+
+4
+00:00:13.000 --> 00:00:20.300
+4 · Type a question of your own. A typed question, “How often are forklift cards renewed?”, finds Warehouse safety §1: cards are renewed every two years.
+
+5
+00:00:20.300 --> 00:00:26.400
+5 · Inspect the scores behind the answer. Inspect the ranking lists the stemmed query terms, the two thresholds and the top passages with their scores and term coverage.
+

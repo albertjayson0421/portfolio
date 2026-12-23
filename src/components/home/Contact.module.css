@@ -1,0 +1,66 @@
+.contact {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid var(--rule);
+  background: var(--wash);
+}
+.main {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+.question {
+  font-size: clamp(40px, 5.6vw, 80px);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  font-weight: 760;
+  max-width: 13em;
+  text-wrap: balance;
+}
+.lede {
+  max-width: 34em;
+  font-size: 18px;
+}
+.cta {
+  margin-top: 12px;
+}
+.details {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 18px;
+  margin-top: 48px;
+}
+.details div {
+  display: grid;
+  gap: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+.details dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.details a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+@media (min-width: 1024px) {
+  .main {
+    grid-column: 1 / span 8;
+  }
+  .details {
+    grid-column: 9 / span 4;
+    margin-top: 8px;
+    align-content: start;
+  }
+}
+
+/* Under 360px (a phone at 200% zoom is 180-195 CSS px): the longest word fits. */
+@media (max-width: 359px) {
+  .question {
+    font-size: clamp(28px, 17vw, 40px);
+  }
+}

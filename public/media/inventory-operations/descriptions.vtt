@@ -1,0 +1,22 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.500
+1 · 40 reams on hand. The sample ledger opens with 40 reams of archival paper on hand.
+
+2
+00:00:02.500 --> 00:00:06.000
+2 · Deliver goods receipt GRN-2207 (+24). Goods receipt GRN-2207 for 24 reams is delivered. Stock rises from 40 to 64 and the ledger records the receipt.
+
+3
+00:00:06.000 --> 00:00:10.300
+3 · The same receipt arrives again. GRN-2207 is delivered a second time. The ledger recognises its key, records “Ignored duplicate” and leaves stock at 64. A counter without receipt keys would now read 88.
+
+4
+00:00:10.300 --> 00:00:16.300
+4 · Reset, then two deliveries at the same moment. After a reset, two deliveries of GRN-2207 arrive together. They are serialised on the receipt key: one is applied (64), the other is ignored.
+
+5
+00:00:16.300 --> 00:00:20.170
+5 · A different receipt still counts. GRN-2208 for 10 reams has a new key, so it is applied: 74 on hand.
+

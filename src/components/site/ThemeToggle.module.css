@@ -1,0 +1,47 @@
+.toggle {
+  display: inline-flex;
+  align-items: stretch;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: transparent;
+  flex: none;
+}
+.opt {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  color: var(--muted);
+  transition:
+    background-color var(--ui-dur) var(--ease),
+    color var(--ui-dur) var(--ease);
+}
+
+/* Light active by default. */
+.opt[data-opt="light"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+:global(:root[data-theme="dark"]) .opt[data-opt="light"] {
+  background: transparent;
+  color: var(--muted);
+}
+:global(:root[data-theme="dark"]) .opt[data-opt="dark"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme="light"])) .opt[data-opt="light"] {
+    background: transparent;
+    color: var(--muted);
+  }
+  :global(:root:not([data-theme="light"])) .opt[data-opt="dark"] {
+    background: var(--ink);
+    color: var(--bg);
+  }
+}
+
+:global(html:not(.js)) .toggle {
+  display: none;
+}

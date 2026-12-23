@@ -1,0 +1,59 @@
+/*
+ * Fixed, non-interactive layer *under* the page content (sections are z 2 with
+ * transparent backgrounds). Text always stays above the instrument, and the
+ * opaque HTML sheet covers the 3D sheet exactly when it lands.
+ */
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  contain: strict;
+}
+.still,
+.canvas {
+  position: absolute;
+  inset: 0;
+}
+.canvas {
+  opacity: 0;
+}
+.canvas canvas {
+  pointer-events: none;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  /* The clone keeps the hero art's z-index; contain it so the canvas always
+     paints above the still (matters for ?scene-debug=overlay at full still). */
+  isolation: isolate;
+}
+
+/* The photograph's backdrop tones (sampled from the master): window light top-left. */
+.backdrop {
+  position: absolute;
+  background: radial-gradient(125% 95% at 18% 12%, #f2e2d3 0%, #e9d9cb 42%, #e3d2c3 74%, #d8c7b6 100%);
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0, #000 13%),
+    linear-gradient(to bottom, #000 84%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0, #000 13%),
+    linear-gradient(to bottom, #000 84%, transparent 100%);
+  mask-composite: intersect;
+}
+:global(:root[data-theme="dark"]) .backdrop {
+  -webkit-mask-image: none;
+  mask-image: none;
+  outline: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  outline-offset: -1px;
+}
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme="light"])) .backdrop {
+    -webkit-mask-image: none;
+    mask-image: none;
+    outline: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+    outline-offset: -1px;
+  }
+}

@@ -1,0 +1,55 @@
+.page {
+  padding-block: 40px var(--section-y);
+}
+.head {
+  display: grid;
+  gap: 14px;
+  padding-bottom: 32px;
+}
+.title {
+  font-size: clamp(44px, 7vw, 88px);
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+.rundown {
+  margin-bottom: 64px;
+}
+.resume {
+  padding-top: 8px;
+}
+.lab {
+  margin-top: 40px;
+}
+@media print {
+  .page {
+    padding: 0;
+  }
+  .head {
+    padding-bottom: 14pt;
+    break-after: avoid;
+  }
+  /* Looser tracking on paper keeps word spaces in the PDF's text layer. */
+  .title {
+    font-size: 24pt;
+    letter-spacing: -0.02em;
+    color: #000;
+  }
+  .rundown {
+    margin-bottom: 28pt;
+  }
+  /* Nothing on the printed page under 10pt. */
+  .page :global(.label),
+  .page :global(.basis) {
+    font-size: 10pt;
+    line-height: 1.35;
+  }
+}
+
+/* Under 360px (a phone at 200% zoom is 180-195 CSS px): the longest word fits. */
+@media (max-width: 359px) {
+  .title {
+    font-size: clamp(32px, 19.5vw, 44px);
+  }
+}

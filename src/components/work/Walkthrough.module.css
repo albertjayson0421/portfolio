@@ -1,0 +1,102 @@
+.walk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 2px solid var(--ink);
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+@media (min-width: 1024px) {
+  .walk {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 32px var(--gap);
+  }
+  .steps {
+    grid-column: 1 / -1;
+  }
+  .walk[data-figure="false"] .head {
+    grid-column: 1 / -1;
+  }
+}
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  justify-items: start;
+  align-content: start;
+}
+.title {
+  font-size: clamp(30px, 3.4vw, 44px);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  font-weight: 740;
+}
+.intro {
+  color: var(--muted);
+  max-width: 34em;
+}
+.figure {
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--rule);
+}
+.steps {
+  list-style: none;
+  display: grid;
+  gap: 0;
+  counter-reset: step;
+}
+@media (min-width: 768px) {
+  .steps {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--gap);
+  }
+}
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  align-content: start;
+  padding: 16px 0;
+  border-top: 1px solid var(--ink);
+}
+/* Numbers mirror the markers drawn in the illustration. */
+.n {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+.step[data-focal="true"] {
+  border-top: 3px solid var(--accent);
+}
+.step[data-focal="true"] .n {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.focalTag {
+  font-family: var(--font-mono);
+  font-size: 11px !important;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--accent) !important;
+}
+.stepTitle {
+  font-size: 19px;
+  letter-spacing: -0.02em;
+  font-weight: 720;
+}
+.step p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+}

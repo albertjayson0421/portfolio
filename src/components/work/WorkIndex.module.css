@@ -1,0 +1,285 @@
+.work {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid var(--rule);
+}
+.head {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  margin-bottom: 48px;
+}
+@media (min-width: 1024px) {
+  .head {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    margin-bottom: 64px;
+  }
+  .head > * {
+    grid-column: 1 / span 7;
+  }
+}
+
+.featured {
+  display: grid;
+  gap: 32px;
+}
+@media (min-width: 1024px) {
+  .featured {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    align-items: start;
+  }
+  .list {
+    grid-column: 1 / span 5;
+  }
+  .preview {
+    grid-column: 7 / span 6;
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+  }
+}
+
+.list {
+  list-style: none;
+  border-top: 1px solid var(--ink);
+}
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  gap: 8px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.num {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  padding-top: 8px;
+}
+.rowBody {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.rowTitle {
+  font-size: clamp(28px, 2.6vw, 38px);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  font-weight: 740;
+}
+.rowTitle a {
+  text-decoration: none;
+  display: inline-block;
+  padding-block: 4px;
+}
+.rowTitle a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.12em;
+}
+/* Whole row is a target for the pointer; the link stays the real control.
+   Raised above the (positioned) thumbnail so a tap anywhere opens the story. */
+.rowTitle a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+.rowMeta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+}
+.rowResult {
+  font-size: 16px;
+  color: var(--ink);
+}
+.rowArrow {
+  margin-top: 12px;
+  color: var(--muted);
+  transition: transform var(--ui-dur) var(--ease);
+}
+.row[data-active="true"] .num {
+  color: var(--accent);
+}
+.row[data-active="true"] .num::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-deco);
+  margin-right: 7px;
+  vertical-align: 1px;
+}
+@media (min-width: 1024px) {
+  .row[data-active="true"] .rowArrow {
+    transform: translateX(6px);
+    color: var(--ink);
+  }
+}
+
+/* Phones/tablets: each row carries its own preview and actions. */
+.inline {
+  display: grid;
+  position: relative;
+}
+@media (min-width: 1024px) {
+  .inline {
+    display: none;
+  }
+}
+@media (max-width: 1023px) {
+  .preview {
+    display: none;
+  }
+  /* One unambiguous action per row: the stretched title link opens the case study. */
+  .row {
+    grid-template-columns: 30px minmax(0, 1fr) 20px;
+    padding: 18px 0;
+  }
+  .rowArrow {
+    margin-top: 10px;
+    color: var(--ink);
+  }
+  .rowBody {
+    grid-template-columns: minmax(0, 1fr) clamp(96px, 28vw, 168px);
+    column-gap: 14px;
+    align-items: start;
+  }
+  .rowBody > :not(.inline) {
+    grid-column: 1;
+  }
+  .inline {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    margin-top: 6px;
+  }
+}
+
+.preview {
+  display: grid;
+  gap: 14px;
+}
+.previewMedia {
+  position: relative;
+}
+.previewLabel {
+  margin-top: 4px;
+}
+.problem {
+  font-size: 17px;
+  line-height: 1.5;
+  max-width: 36em;
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+}
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.action:hover {
+  border-color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.primaryAction {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+.primaryAction:hover {
+  background: color-mix(in srgb, var(--ink) 86%, var(--bg));
+}
+.dur {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+/* Under 360px (a phone at 200% zoom is 180-195 CSS px) a link flows as
+   wrapping text: "Watch reconstruction 0:35" cannot fit on one line. */
+@media (max-width: 359px) {
+  .action {
+    display: block;
+    padding: 12px;
+    line-height: 1.3;
+  }
+  .action svg {
+    display: inline-block;
+    vertical-align: -1px;
+  }
+}
+
+/* Complete list */
+.all {
+  margin-top: 80px;
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+.allTitle {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--muted);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ink);
+}
+.allList {
+  list-style: none;
+}
+.allRow {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 4px 8px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: baseline;
+}
+.allLink {
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.015em;
+  text-decoration: none;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+}
+.allLink:hover {
+  text-decoration: underline;
+}
+.allMeta,
+.allMedia {
+  grid-column: 2;
+  font-size: 14px;
+  color: var(--muted);
+}
+@media (min-width: 1024px) {
+  .allRow {
+    grid-template-columns: 56px minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr);
+  }
+  .allMeta,
+  .allMedia {
+    grid-column: auto;
+  }
+}

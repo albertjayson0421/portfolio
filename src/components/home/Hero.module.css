@@ -1,0 +1,231 @@
+/* ==========================================================================
+   Opening frame
+   Desktop: copy in columns 1–5, still/instrument in the right half bleeding
+   off the edge. Phones/tablets: copy, then a deliberate close crop.
+   ========================================================================== */
+.hero {
+  position: relative;
+  z-index: 2; /* above the fixed scene layer (z 1); transparent background */
+  isolation: isolate;
+  overflow: clip;
+}
+
+.art picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.grid {
+  position: relative;
+  z-index: 2;
+}
+
+.copy {
+  grid-column: 1 / -1;
+  padding-top: 40px;
+}
+
+.copy > :global(.label) {
+  margin-bottom: 18px;
+}
+
+.name {
+  font-size: 52px;
+  line-height: 0.96;
+  letter-spacing: -0.055em;
+  font-weight: 760;
+  margin: 0 0 20px;
+}
+.name span {
+  display: block;
+}
+
+.role {
+  font-size: 16px;
+  line-height: 23px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  margin-bottom: 16px;
+}
+
+.statement {
+  font-size: 18px;
+  line-height: 27px;
+  max-width: 460px;
+  text-wrap: pretty;
+}
+
+.actions {
+  display: grid;
+  gap: 12px;
+  margin-top: 28px;
+}
+.actions :global(.button) {
+  justify-content: space-between;
+}
+
+/* ---- Art: phones and tablets ------------------------------------------- */
+.art {
+  position: relative;
+  margin: 36px auto 0;
+  width: calc(100% - 2 * var(--margin));
+  max-width: 640px;
+  aspect-ratio: 1.4;
+  background: #efe3d6;
+}
+.artImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+@media (min-width: 768px) {
+  .copy {
+    grid-column: 1 / span 7;
+    padding-top: 64px;
+  }
+  .name {
+    font-size: 72px;
+    line-height: 0.93;
+    letter-spacing: -0.06em;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .art {
+    max-width: none;
+    margin: 48px var(--margin) 0;
+    width: auto;
+  }
+}
+
+/* ---- Desktop ------------------------------------------------------------ */
+@media (min-width: 1024px) {
+  .hero {
+    display: flex;
+    align-items: center;
+    min-height: max(620px, calc(100svh - var(--header-h)));
+  }
+  .grid {
+    width: 100%;
+  }
+  .copy {
+    grid-column: 1 / span 5;
+    padding-block: 56px 88px;
+  }
+  .name {
+    font-size: clamp(76px, 6.667vw, 96px);
+    line-height: 0.917; /* 88px at 96px */
+    letter-spacing: -0.065em;
+    margin-bottom: 28px;
+  }
+  .role {
+    font-size: 18px;
+    line-height: 26px;
+    margin-bottom: 20px;
+  }
+  .statement {
+    font-size: 22px;
+    line-height: 31px;
+  }
+  .actions {
+    margin-top: 36px;
+  }
+  .actions :global(.button) {
+    justify-content: center;
+  }
+
+  /*
+   * The art box starts just before column 6 and bleeds to the right edge.
+   * Percentages resolve against the hero width (scrollbar excluded).
+   */
+  .art {
+    position: absolute;
+    z-index: 1;
+    margin: 0;
+    max-width: none;
+    aspect-ratio: auto;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: calc(
+      (100% - min(100%, var(--max))) / 2 + var(--margin) + 5 *
+        ((min(100%, var(--max)) - 2 * var(--margin) - 11 * var(--gap)) / 12 + var(--gap)) - 48px
+    );
+    width: auto;
+    background: transparent;
+  }
+  .artImg {
+    object-position: 100% 50%;
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0, #000 13%),
+      linear-gradient(to bottom, #000 84%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, transparent 0, #000 13%),
+      linear-gradient(to bottom, #000 84%, transparent 100%);
+    mask-composite: intersect;
+  }
+}
+
+/* ---- Dark theme: the light still sits on a framed, warm inset plate ----- */
+.art {
+  --plate-border: color-mix(in srgb, var(--line) 70%, transparent);
+}
+:global(:root[data-theme="dark"]) .art {
+  border: 1px solid var(--plate-border);
+  background: #efe3d6;
+}
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme="light"])) .art {
+    border: 1px solid var(--plate-border);
+    background: #efe3d6;
+  }
+}
+/*
+ * Dark desktop plate: from the start of column 6 to the container's right
+ * edge, inset top and bottom. Anchoring to the grid (not a fixed square)
+ * guarantees it never crosses the copy column at any width.
+ */
+@media (min-width: 1024px) {
+  :global(:root[data-theme="dark"]) .art {
+    top: 56px;
+    bottom: 56px;
+    left: calc(
+      (100% - min(100%, var(--max))) / 2 + var(--margin) + 5 *
+        ((min(100%, var(--max)) - 2 * var(--margin) - 11 * var(--gap)) / 12 + var(--gap))
+    );
+    right: calc((100% - min(100%, var(--max))) / 2 + var(--margin));
+    aspect-ratio: auto;
+  }
+  :global(:root[data-theme="dark"]) .artImg {
+    object-position: 92% 50%;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+@media (min-width: 1024px) and (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme="light"])) .art {
+    top: 56px;
+    bottom: 56px;
+    left: calc(
+      (100% - min(100%, var(--max))) / 2 + var(--margin) + 5 *
+        ((min(100%, var(--max)) - 2 * var(--margin) - 11 * var(--gap)) / 12 + var(--gap))
+    );
+    right: calc((100% - min(100%, var(--max))) / 2 + var(--margin));
+    aspect-ratio: auto;
+  }
+  :global(:root:not([data-theme="light"])) .artImg {
+    object-position: 92% 50%;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* While the procedural scene is live, its fixed layer shows the still. */
+:global(:root[data-scene="live"]) .art {
+  visibility: hidden;
+}

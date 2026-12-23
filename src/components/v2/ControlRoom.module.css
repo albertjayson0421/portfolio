@@ -1,0 +1,546 @@
+/*
+ * The Control Room (handoff/DESIGN.md v2; tokens.json v2: monitorFrame,
+ * monitorScreen, monitorText/Muted/Border, panel; monitorGap 14px; 16:10).
+ */
+.room {
+  display: grid;
+}
+
+/* ---- Controls ----------------------------------------------------------- */
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  padding: 20px 0 22px;
+}
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin-inline: calc(var(--margin) * -1);
+  padding-inline: var(--margin);
+  scrollbar-width: thin;
+}
+.chip {
+  flex: none;
+  min-height: var(--touch);
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.chip:hover {
+  border-color: var(--ink);
+}
+.chip[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+.finder {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+.finderLabel {
+  font-size: 14px;
+  font-weight: 650;
+}
+.select {
+  min-height: var(--touch);
+  min-width: 13em;
+  padding: 0 34px 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background-color: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+}
+.count {
+  font-size: 14px;
+  font-weight: 650;
+}
+.hidden {
+  font-weight: 500;
+  color: var(--muted);
+}
+.clear,
+.pause {
+  gap: 8px;
+}
+/* Phones show the channel guide, which never plays previews. */
+@media (max-width: 767px) {
+  .tools .pause {
+    display: none;
+  }
+}
+/* Very narrow (a phone at 200% zoom): the finder takes the full row. */
+@media (max-width: 359px) {
+  .finder {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  .select {
+    min-width: 0;
+    width: 100%;
+  }
+}
+.summary {
+  margin: -6px 0 18px;
+  padding-left: 12px;
+  border-left: 2px solid var(--accent-deco);
+  font-size: 15px;
+  line-height: 1.45;
+}
+@media (min-width: 1024px) {
+  .controls {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .chips {
+    flex-wrap: wrap;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+  }
+  .tools {
+    justify-content: flex-end;
+  }
+  .controls:not(:has(.chips)) {
+    grid-template-columns: 1fr;
+  }
+  .controls:not(:has(.chips)) .tools {
+    justify-content: flex-start;
+  }
+}
+
+/* ---- The wall (768+) ----------------------------------------------------- */
+.wall {
+  display: none;
+  list-style: none;
+}
+@media (min-width: 768px) {
+  .wall {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  /* Two to four products use the width they have, up to a sensible tile
+     size, instead of leaving empty columns (REVIEW.md v2, P2). Sized from
+     the published total, so filtering never resizes the tiles. */
+  .wall[data-count="2"],
+  .wall[data-count="4"] {
+    grid-template-columns: repeat(2, minmax(0, 440px));
+  }
+}
+@media (min-width: 1024px) {
+  .wall {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .wall[data-count="3"] {
+    grid-template-columns: repeat(3, minmax(0, 440px));
+  }
+  .wall[data-count="4"] {
+    grid-template-columns: repeat(4, minmax(0, 440px));
+  }
+}
+@media (min-width: 1600px) {
+  .wall {
+    gap: 16px;
+  }
+}
+
+.cell {
+  min-width: 0;
+}
+.monitor {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding: 7px;
+  background: var(--monitor-frame);
+  border: 1px solid var(--monitor-border);
+  color: var(--monitor-text);
+  transition: border-color var(--ui-dur) var(--ease);
+}
+.monitor:hover {
+  border-color: var(--accent-deco);
+}
+/* Selection: a persistent 2px border + "On program" text, distinct from focus. */
+.cell[data-selected="true"] .monitor {
+  outline: 2px solid var(--accent-deco);
+  outline-offset: 2px;
+}
+.pick {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+.pick:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.screen {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--monitor-screen);
+  border: 1px solid color-mix(in srgb, var(--monitor-border) 55%, transparent);
+}
+.fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.fill img,
+img.fill,
+.posterImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+video.fill {
+  object-fit: contain;
+  background: var(--monitor-screen);
+}
+.loop {
+  opacity: 0;
+  transition: opacity 120ms linear;
+}
+.cell[data-media="playing"] .loop {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .loop {
+    transition: none;
+  }
+}
+
+.tag {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 2px 6px;
+  background: rgba(23, 24, 21, 0.78);
+  color: var(--monitor-text);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.cell[data-media="playing"] .tag {
+  opacity: 0;
+}
+
+/* Lower third: on hover / focus, never covering a control. */
+.lower {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  gap: 3px;
+  padding: 18px 10px 8px;
+  background: linear-gradient(to bottom, rgba(23, 24, 21, 0), rgba(23, 24, 21, 0.9) 34%);
+  color: var(--monitor-text);
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity var(--ui-dur) var(--ease),
+    transform var(--ui-dur) var(--ease);
+  pointer-events: none;
+}
+.pick:hover .lower,
+.pick:focus-visible .lower {
+  opacity: 1;
+  transform: none;
+}
+.lowerText {
+  font-size: 12.5px;
+  line-height: 1.35;
+  font-weight: 600;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.lowerTech {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: var(--monitor-muted);
+}
+
+.slate {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 6px;
+  padding: 12px;
+  text-align: center;
+  background:
+    linear-gradient(var(--monitor-screen), var(--monitor-screen)) padding-box,
+    repeating-linear-gradient(135deg, transparent 0 9px, color-mix(in srgb, var(--monitor-border) 22%, transparent) 9px 10px);
+  border: 10px solid transparent;
+}
+.slateName {
+  font-size: 13px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--monitor-text);
+}
+.slateNote {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--monitor-muted);
+}
+
+.footer {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  min-height: 44px;
+  padding: 6px 3px 0;
+}
+.num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 32px;
+  color: var(--monitor-muted);
+}
+.name {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  color: var(--monitor-text);
+  font-size: 13.5px;
+  line-height: 1.3;
+  font-weight: 650;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.name:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.name:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.tally {
+  flex-basis: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0 4px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--monitor-text);
+}
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-deco);
+  flex: none;
+}
+
+/* ---- Channel guide (phones) ---------------------------------------------- */
+.guide {
+  list-style: none;
+  border-top: 1px solid var(--ink);
+}
+.row {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 72px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+}
+.rowNum {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.rowText {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.rowName {
+  font-size: 16px;
+  line-height: 1.3;
+  font-weight: 700;
+}
+.rowMeta {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.rowArrow {
+  color: var(--ink);
+}
+/* One product: the guide follows the section rule directly. */
+.room[data-single] .guide {
+  border-top: 0;
+}
+@media (min-width: 768px) {
+  .guide {
+    display: none;
+  }
+}
+
+.none {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  padding: 28px 0;
+  border-top: 1px solid var(--ink);
+}
+.noneTitle {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* ---- Program (768+) ------------------------------------------------------ */
+.program {
+  display: none;
+}
+@media (min-width: 768px) {
+  .program {
+    display: grid;
+    gap: 24px;
+    margin-top: 32px;
+    padding: 24px;
+    background: var(--panel);
+  }
+}
+@media (min-width: 900px) {
+  .program {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 32px;
+    padding: 32px;
+  }
+}
+/* The only product: the program is the section's content, directly under its rule. */
+@media (min-width: 768px) {
+  .featured {
+    margin-top: 28px;
+  }
+}
+.programMedia {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-width: 0;
+}
+.programLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+}
+.programShell {
+  padding: 7px;
+  background: var(--monitor-frame);
+  border: 1px solid var(--monitor-border);
+}
+.programScreen {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--monitor-screen);
+}
+.programPlay {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+.duration {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+.captured {
+  font-size: 14px;
+  color: var(--muted);
+}
+.transcript {
+  font-size: 15px;
+}
+.transcript ol {
+  display: grid;
+  gap: 6px;
+  padding: 8px 0 0 1.2em;
+}
+.facts {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-width: 0;
+}
+.programTitle {
+  font-size: clamp(28px, 3vw, 44px);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.domain {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+.purpose {
+  font-size: 18px;
+  line-height: 1.5;
+}
+.programActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+@media print {
+  .room {
+    display: none;
+  }
+}

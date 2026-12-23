@@ -1,0 +1,304 @@
+/* Shared frame: paper-toned card with a graphite rule and one vermilion point. */
+.card {
+  --tint: #f6f1e4;
+  --mark: #f3d9a8;
+  --layer: color-mix(in srgb, var(--paper) 80%, #e9e1d2);
+  position: relative;
+  margin: 0;
+  padding: 16px 18px 14px;
+  background: var(--paper);
+  color: var(--paper-ink);
+  border: 1px solid var(--paper-rule);
+  box-shadow: 0 12px 30px -18px var(--shadow);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  align-content: start;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-deco);
+}
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--paper-muted);
+  text-align: left;
+}
+.source {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--paper-muted);
+  border-top: 1px solid var(--paper-rule);
+  padding-top: 8px;
+}
+.big {
+  font-size: clamp(26px, 2.6vw, 34px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-weight: 760;
+  margin: 0;
+}
+
+/* Paper / validation: two fields, each with a check tick. */
+.fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 22px;
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1.5px solid var(--paper-ink);
+}
+.field dt {
+  font-size: 15px;
+  line-height: 1.3;
+}
+.field dd {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 760;
+  letter-spacing: -0.03em;
+}
+.tick {
+  width: 16px;
+  height: 9px;
+  border-left: 2.5px solid var(--paper-ink);
+  border-bottom: 2.5px solid var(--paper-ink);
+  transform: rotate(-45deg) translateY(-3px);
+}
+
+/* Passage / evidence: a cited quote with highlighted figures. */
+.passage {
+  margin: 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--paper-ink);
+  background: var(--tint);
+  font-size: 19px;
+  line-height: 1.45;
+  font-weight: 550;
+}
+.passage mark {
+  background: var(--mark);
+  color: inherit;
+  padding: 0 3px;
+  font-weight: 760;
+  box-shadow: inset 0 -2px 0 #c83b20;
+}
+
+/* Receipt / ledger: numbered rows with right-aligned figures. */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table caption {
+  padding-bottom: 6px;
+}
+.table th,
+.table td {
+  padding: 8px 0;
+  border-top: 1px solid var(--paper-rule);
+  vertical-align: baseline;
+  text-align: left;
+}
+.table th {
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.35;
+  padding-right: 12px;
+}
+.seq {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--paper-muted);
+  width: 30px;
+}
+.value {
+  text-align: right !important;
+  font-size: 24px;
+  font-weight: 760;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+/* Approval gate: figure → gate → figure. */
+.path {
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+}
+.path li {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+  line-height: 1.3;
+}
+.gateStep {
+  justify-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.gateMark {
+  width: 22px;
+  height: 34px;
+  border-left: 4px solid var(--paper-ink);
+  border-right: 4px solid var(--paper-ink);
+  position: relative;
+}
+.gateMark::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -10px;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--accent-deco);
+}
+
+/* Layered load: offset stacked layers. */
+.stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+.layer {
+  display: grid;
+  gap: 2px;
+  margin-left: calc(var(--depth, 0) * var(--layer-step, 14px));
+  padding: 8px 12px;
+  border: 1.5px solid var(--paper-ink);
+  background: var(--layer);
+}
+.layer dt {
+  font-size: 14px;
+}
+
+/* Dark theme: these figures are interface, not a sheet of paper, so they
+   follow the page (a light card on the dark page read as a broken image). */
+:global(:root[data-theme="dark"]) .card {
+  --paper: var(--surface);
+  --paper-ink: var(--ink);
+  --paper-muted: var(--muted);
+  --paper-rule: var(--rule);
+  --tint: color-mix(in srgb, var(--surface) 86%, #ffffff);
+  --mark: rgba(243, 217, 168, 0.24);
+  --layer: color-mix(in srgb, var(--surface) 90%, #ffffff);
+}
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme="light"])) .card {
+    --paper: var(--surface);
+    --paper-ink: var(--ink);
+    --paper-muted: var(--muted);
+    --paper-rule: var(--rule);
+    --tint: color-mix(in srgb, var(--surface) 86%, #ffffff);
+    --mark: rgba(243, 217, 168, 0.24);
+    --layer: color-mix(in srgb, var(--surface) 90%, #ffffff);
+  }
+}
+
+/* Under 360px (a phone at 200% zoom is 180-195 CSS px): each figure's label
+   sits above its number, numbers scale with the width, and the gate reads
+   top to bottom. Nothing changes from 360px up. */
+@media (max-width: 359px) {
+  .card {
+    --layer-step: 8px;
+    padding: 12px 10px 10px;
+    overflow-wrap: anywhere; /* last resort only: at 180px and up every word fits */
+  }
+  .card::before {
+    right: 10px;
+  }
+  .kicker {
+    padding-right: 16px; /* clear of the point */
+  }
+  .field {
+    grid-template-columns: minmax(0, 1fr) 16px;
+    grid-template-areas:
+      "label tick"
+      "value value";
+    gap: 4px;
+    padding: 6px 8px;
+  }
+  .field dt {
+    grid-area: label;
+    font-size: 14px;
+  }
+  .field dd {
+    grid-area: value;
+    font-size: clamp(18px, 10vw, 24px);
+  }
+  .tick {
+    grid-area: tick;
+    align-self: center;
+  }
+  .passage {
+    padding: 8px;
+    /* Full size from 198px; at 180px the bold, padded “documents” needs it. */
+    font-size: clamp(15px, 8.6vw, 17px);
+  }
+  /* Ledger rows: number, label and figure, one under another. */
+  .table,
+  .table tbody,
+  .table caption {
+    display: block;
+  }
+  .table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2px;
+    padding: 8px 0;
+    border-top: 1px solid var(--paper-rule);
+  }
+  .table th,
+  .table td {
+    display: block;
+    padding: 0;
+    border-top: 0;
+  }
+  .seq {
+    width: auto;
+  }
+  .value {
+    text-align: left !important;
+    font-size: clamp(18px, 10vw, 24px);
+  }
+  .path {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: 10px;
+  }
+  .gateStep {
+    grid-auto-flow: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .big {
+    font-size: clamp(20px, 11vw, 26px);
+  }
+  .layer {
+    padding: 8px;
+  }
+}

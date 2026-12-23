@@ -1,0 +1,432 @@
+/* Shared styles for the search and inventory reconstructions. */
+.demo {
+  scroll-margin-top: calc(var(--header-h) + 16px);
+  display: grid;
+  /* Pinned: the ranking table's minimum width would otherwise widen the demo. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  padding: 28px 0 0;
+  border-top: 2px solid var(--ink);
+}
+.head {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 17px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 6px 10px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+.badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-deco);
+}
+.title {
+  font-size: clamp(30px, 3.4vw, 44px);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  font-weight: 740;
+}
+.lede {
+  max-width: 40em;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.small {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+/* ---- Search -------------------------------------------------------------- */
+.searchGrid {
+  display: grid;
+  /* One column pinned to the container: never wider than a 360px phone. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+.searchGrid > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1024px) {
+  .searchGrid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--gap);
+    align-items: start;
+  }
+}
+.questions {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.questions legend {
+  margin-bottom: 8px;
+  padding: 0;
+}
+.question {
+  position: relative;
+  display: block;
+}
+.question input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.question span {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  font-weight: 600;
+  line-height: 1.35;
+}
+.question input:checked + span {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+.question input:focus-visible + span {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.ask {
+  margin-top: 20px;
+  display: grid;
+  /* Pinned: the text input's intrinsic width would otherwise widen the column (1px at 320). */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.askRow {
+  display: flex;
+  gap: 8px;
+}
+.input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 0;
+}
+
+.answer {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--paper-ink);
+  padding: 22px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  align-content: start;
+  min-height: 280px;
+}
+.answer :global(.label) {
+  color: var(--paper-muted);
+}
+.query {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--paper-muted);
+}
+.query :global(.label) {
+  display: block;
+  margin-bottom: 4px;
+}
+/* The verdict is the focal point; evidence follows; diagnostics are small. */
+.verdict {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 760;
+  font-size: 26px;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+.verdict[data-tone="warn"] {
+  color: var(--paper-accent);
+}
+.passage {
+  margin: 0;
+  padding: 14px 16px;
+  border-left: 3px solid var(--paper-ink);
+  background: #f6f1e4;
+  font-size: 19px;
+  line-height: 1.5;
+}
+.passage mark {
+  background: #f3d9a8;
+  color: inherit;
+  padding: 0 2px;
+  box-shadow: inset 0 -2px 0 #c83b20;
+}
+.closest {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px dashed var(--paper-rule);
+  color: var(--paper-muted);
+}
+.closestLabel {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.closestText {
+  font-size: 15px;
+  line-height: 1.5;
+}
+.closestText mark {
+  background: transparent;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--paper-accent);
+  text-underline-offset: 0.2em;
+}
+.cite {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--paper-muted);
+}
+.refusal {
+  font-weight: 650;
+  font-size: 17px;
+  line-height: 1.45;
+}
+.why {
+  font-size: 14px;
+  color: var(--paper-muted);
+  border-top: 1px solid var(--paper-rule);
+  padding-top: 10px;
+}
+
+.inspect {
+  border-top: 1px solid var(--rule);
+  padding-top: 8px;
+}
+.inspect summary {
+  font-weight: 650;
+}
+.inspectBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding-top: 8px;
+}
+.inspectBody code {
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.table th,
+.table td {
+  text-align: left;
+  padding: 10px 10px 10px 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+.table th {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---- Inventory ---------------------------------------------------------- */
+.invGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+@media (min-width: 1024px) {
+  .invGrid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--gap);
+    align-items: start;
+  }
+}
+.stock {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  align-content: start;
+}
+.onHand {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 88px;
+  line-height: 0.9;
+  font-weight: 760;
+  letter-spacing: -0.05em;
+}
+.onHand span {
+  font-size: 16px;
+  letter-spacing: 0;
+  font-weight: 600;
+  color: var(--muted);
+}
+.naive {
+  font-size: 14px;
+  color: var(--muted);
+}
+.lastEvent {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-weight: 650;
+  font-size: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--ink);
+}
+.lastEvent[data-kind="duplicate-ignored"] {
+  border-bottom-color: var(--accent);
+}
+.applied {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 3px 6px;
+  border: 1px solid var(--ink);
+}
+.latest {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--muted);
+}
+.table tr[data-latest="true"] td:first-child {
+  box-shadow: inset 3px 0 0 var(--ink);
+  padding-left: 8px;
+}
+.table tr[data-latest="true"][data-kind="duplicate-ignored"] td:first-child {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.naive strong {
+  color: var(--ink);
+}
+.invActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.feedback {
+  padding: 12px 14px;
+  border-left: 3px solid var(--ink);
+  background: var(--surface);
+  font-weight: 600;
+  min-height: 48px;
+}
+.feedback[data-tone="warn"] {
+  border-left-color: var(--accent);
+  color: var(--accent);
+}
+/* Data tables scroll sideways inside their own box when the screen is too
+   narrow for every column (useScrollRegion adds the box to the tab order then). */
+.ledgerWrap,
+.tableScroll {
+  overflow-x: auto;
+}
+.ledgerWrap:focus-visible,
+.tableScroll:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+/* Below 360px a table keeps the layout it has on a 360px phone (320px of
+   columns) and scrolls, instead of squeezing every column to one word. */
+@media (max-width: 359px) {
+  .ledgerWrap .table,
+  .tableScroll .table {
+    min-width: 320px;
+  }
+}
+/* While a table scrolls, a soft shadow marks the side with more columns
+   (the shadows scroll with the box; the covers scroll with the table). */
+.ledgerWrap[data-scrolls="true"],
+.tableScroll[data-scrolls="true"] {
+  --edge: color-mix(in srgb, var(--ink) 22%, transparent);
+  background:
+    linear-gradient(to right, var(--bg) 40%, transparent) left / 28px 100% no-repeat local,
+    linear-gradient(to left, var(--bg) 40%, transparent) right / 28px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, var(--edge), transparent) left / 12px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, var(--edge), transparent) right / 12px 100% no-repeat scroll;
+}
+/* Receipt numbers never break across lines; on phones the cells tighten so
+   the note column keeps a readable width. */
+.receipt {
+  white-space: nowrap;
+}
+@media (max-width: 479px) {
+  .ledgerWrap .table {
+    font-size: 14px;
+  }
+  .ledgerWrap th,
+  .ledgerWrap td {
+    padding-right: 8px;
+  }
+}
+.caption {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding-bottom: 8px;
+  color: var(--muted);
+}
+.table tr[data-kind="duplicate-ignored"] td {
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+.ignored {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 3px 6px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  margin-right: 6px;
+}

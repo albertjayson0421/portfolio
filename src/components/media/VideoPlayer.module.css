@@ -1,0 +1,190 @@
+.player {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #171815;
+  border: 1px solid var(--rule);
+}
+.video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #171815;
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.barTitle {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.kind {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 6px 8px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 12px;
+  padding: 48px 28px 28px;
+  color: #f5f2e9;
+  background: #262823;
+}
+.fallback :global(.button--primary) {
+  --btn-bg: #f5f2e9;
+  --btn-fg: #171815;
+  --btn-border: #f5f2e9;
+}
+.fallbackTitle {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.caption {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+}
+.meta {
+  font-size: 14px;
+  color: var(--muted);
+}
+.tryNow {
+  justify-self: start;
+}
+@media (min-width: 1024px) {
+  /* Desktop shows "Try demo" in the summary column beside the player. */
+  .tryNow {
+    display: none;
+  }
+}
+.steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  margin-top: 8px;
+  border-top: 1px solid var(--rule);
+}
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  padding: 6px 0 10px;
+  border-bottom: 1px solid var(--rule);
+}
+/* The step the video is showing: a rule in the margin, a "Now" tag (text,
+   not colour alone) and full-strength copy. Nothing moves or scrolls. */
+.step[data-current="true"]::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 10px;
+  bottom: 12px;
+  width: 3px;
+  background: var(--accent);
+}
+.step[data-current="true"] .stepText {
+  color: var(--ink);
+}
+.nowTag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 6px;
+  border: 1px solid currentColor;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: 2px;
+  color: var(--accent);
+}
+.chapter {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 700;
+}
+.chapter:hover .stepTitle {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.stepNo {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.stepTime {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+}
+.stepText {
+  padding-left: 38px;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--muted);
+  max-width: 40em;
+}
+.transcript summary {
+  font-weight: 650;
+}
+.transcriptBody {
+  display: grid;
+  gap: 8px;
+  max-width: 46em;
+  padding: 6px 0 4px;
+  font-size: 15px;
+}
+
+/* Under 360px (a phone at 200% zoom is 180-195 CSS px): the time sits under
+   the chapter title instead of beside it, and the step text uses the full
+   width instead of hanging under the title. */
+@media (max-width: 359px) {
+  .chapter {
+    grid-template-columns: 28px minmax(0, 1fr);
+    row-gap: 4px;
+    padding-block: 8px;
+  }
+  .stepTime {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .stepText {
+    padding-left: 0;
+  }
+}

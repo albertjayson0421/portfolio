@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Albert Arguelles — Staff Full Stack &amp; AI Automation Engineer</title>
+  <desc id="desc">Square-crop-safe social image with Albert's name and role centered between abstract control-room details.</desc>
+  <rect width="1200" height="630" fill="#f5f2e9"/>
+  <path d="M64 70H248M952 70H1136M64 558H248M952 558H1136" fill="none" stroke="#aaa99e"/>
+  <circle cx="600" cy="86" r="6" fill="#a72d17"/>
+  <text x="600" y="121" text-anchor="middle" fill="#55564f" font-family="Consolas, monospace" font-size="13" font-weight="700" letter-spacing="1.4">SELECTED WORK / SOFTWARE ENGINEERING</text>
+  <text x="600" y="246" text-anchor="middle" fill="#171815" font-family="Inter, Arial, sans-serif" font-size="92" font-weight="700" letter-spacing="-5"><tspan x="600">Albert</tspan><tspan x="600" dy="95">Arguelles</tspan></text>
+  <text x="600" y="408" text-anchor="middle" fill="#171815" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700">Staff Full Stack &amp; AI</text>
+  <text x="600" y="441" text-anchor="middle" fill="#171815" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700">Automation Engineer</text>
+  <path d="M468 493H732" fill="none" stroke="#aaa99e"/>
+  <text x="600" y="527" text-anchor="middle" fill="#55564f" font-family="Consolas, monospace" font-size="13" font-weight="700" letter-spacing="1">PAMPANGA, PHILIPPINES</text>
+  <g fill="#292b27"><rect x="64" y="180" width="164" height="114"/><rect x="972" y="180" width="164" height="114"/></g>
+  <g fill="none" stroke="#77796d"><rect x="73" y="189" width="146" height="96"/><rect x="981" y="189" width="146" height="96"/><path d="M89 220H192M89 240H160M997 220H1100M997 240H1068"/></g>
+  <path d="M64 309H110M119 309H228M972 309H1018M1027 309H1136" fill="none" stroke="#a72d17" stroke-width="4"/>
+</svg>

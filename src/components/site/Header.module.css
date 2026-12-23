@@ -1,0 +1,119 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+}
+
+/* Header is exactly --header-h tall including its 1px rule, so anchor offsets
+   (scroll-margin-top: var(--header-h)) and the scene's end point agree. */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: calc(var(--header-h) - 1px);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 750;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+  margin-right: auto;
+}
+
+/* The registration mark: a small vermilion dot in a ring. */
+.mark {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  flex: none;
+}
+.mark::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--accent-deco);
+}
+
+.nav ul {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+}
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 15px;
+  font-weight: 550;
+  text-decoration: none;
+}
+.nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mobileBooking {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .nav,
+  .booking {
+    display: none !important;
+  }
+  .mobileBooking {
+    display: block;
+  }
+}
+/*
+ * Very narrow viewports — 320px, or a phone at 200% page zoom (180–195 CSS
+ * px): every control stays on screen. The theme switch moves into the menu,
+ * then the menu button and the wordmark drop their visible words (their
+ * accessible names do not change).
+ */
+@media (max-width: 359px) {
+  .bar {
+    gap: 10px;
+  }
+  .tools .theme {
+    display: none;
+  }
+}
+@media (max-width: 239px) {
+  .wordmark {
+    min-width: 44px;
+    justify-content: center;
+  }
+  .wordmarkText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .nav a {
+    padding: 0 8px;
+  }
+}

@@ -1,0 +1,85 @@
+.experience {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid var(--rule);
+}
+.head {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  align-content: start;
+  margin-bottom: 40px;
+}
+.lede {
+  max-width: 30em;
+  color: var(--muted);
+}
+.roles {
+  grid-column: 1 / -1;
+  list-style: none;
+  border-top: 1px solid var(--ink);
+}
+@media (min-width: 1024px) {
+  .head {
+    grid-column: 1 / span 4;
+    position: sticky;
+    top: calc(var(--header-h) + 32px);
+    margin-bottom: 0;
+  }
+  .roles {
+    grid-column: 6 / span 7;
+  }
+}
+.role {
+  display: grid;
+  gap: 8px;
+  padding: 24px 0 28px;
+  border-bottom: 1px solid var(--rule);
+}
+@media (min-width: 768px) {
+  .role {
+    grid-template-columns: 11em minmax(0, 1fr);
+    gap: var(--gap);
+  }
+}
+.dates {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.scope {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.company {
+  font-size: 30px;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  font-weight: 740;
+}
+.title {
+  margin-top: 6px;
+  font-weight: 600;
+  font-size: 16px;
+}
+.highlights {
+  margin-top: 14px;
+  display: grid;
+  gap: 8px;
+  padding-left: 1.1em;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.highlights li::marker {
+  color: var(--accent-deco);
+}
+
+/* Under 360px (a phone at 200% zoom is 180-195 CSS px): the longest word fits. */
+@media (max-width: 359px) {
+  .company {
+    font-size: clamp(22px, 13vw, 30px);
+  }
+}

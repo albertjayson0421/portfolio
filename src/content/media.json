@@ -1,0 +1,167 @@
+{
+  "document-processing": {
+    "kind": "reconstruction",
+    "title": "Invoice exception: break it, inspect it, fix it",
+    "poster": "/media/document-processing/poster.jpg",
+    "posterWebp": "/media/document-processing/poster.webp",
+    "preview": {
+      "mp4": "/media/document-processing/preview.mp4",
+      "webm": "/media/document-processing/preview.webm",
+      "durationSec": 8
+    },
+    "full": {
+      "mp4": "/media/document-processing/full.mp4"
+    },
+    "durationSec": 34.5,
+    "width": 1920,
+    "height": 1080,
+    "descriptions": "/media/document-processing/descriptions.vtt",
+    "chaptersVtt": "/media/document-processing/chapters.vtt",
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Clean run",
+        "summary": "The clean sheet passes: the lines add up to ₱4,500 and the ID has not been seen."
+      },
+      {
+        "start": 5.2,
+        "title": "Break the total",
+        "summary": "The printed total becomes ₱4,950; the check finds a ₱450 difference and pauses for review."
+      },
+      {
+        "start": 11.4,
+        "title": "Inspect the hold",
+        "summary": "The engineering view traces the printed total through the total rule to the review step."
+      },
+      {
+        "start": 19.2,
+        "title": "Correct and rerun",
+        "summary": "A reviewer enters ₱4,500 and the same checks run again and pass."
+      },
+      {
+        "start": 25.1,
+        "title": "Duplicate ID",
+        "summary": "Reusing INV-0417 is held even though the totals match; the reviewer rejects it."
+      }
+    ],
+    "transcript": [
+      "Silent screen recording of the interactive reconstruction on this site, made on 2026-12-20 with sample data. Every frame is labelled “Reconstruction · Sample data”.",
+      "0:00 — Clean run. The sample invoice lists 3 × ₱1,200 and 2 × ₱450 with a printed total of ₱4,500. Run validation recomputes the lines (₱4,500), checks the invoice ID against the processed register, and reports “Ready to approve”.",
+      "0:05 — Break the total. The printed total is switched to ₱4,950. On the next run the total check fails: printed ₱4,950, expected ₱4,500, difference ₱450. The printed total on the sheet gets a red border and a “Needs review” label, and the invoice is paused for review.",
+      "0:11 — Inspect the hold. Show the engineering opens a diagram synchronized with the event history. The failed total check is selected: source field “Printed total”, rule “Total matches”, next step “Review”. The panel also says which parts are sample data and which checks actually run.",
+      "0:19 — Correct and rerun. In the reviewer correction field the total is corrected to 4,500 and the same checks run again. Both pass and the invoice is ready to approve.",
+      "0:25 — Duplicate ID. The invoice ID is switched to INV-0417, which the sample register lists as processed on 12 Nov 2026. Although the totals match, the duplicate check puts the invoice on hold. The reviewer rejects it, so nothing is paid twice."
+    ],
+    "note": "Recorded from the interactive demo on this site with fictional data; not production footage."
+  },
+  "enterprise-search": {
+    "kind": "reconstruction",
+    "title": "Retrieval with an evidence gate",
+    "poster": "/media/enterprise-search/poster.jpg",
+    "posterWebp": "/media/enterprise-search/poster.webp",
+    "preview": {
+      "mp4": "/media/enterprise-search/preview.mp4",
+      "webm": "/media/enterprise-search/preview.webm",
+      "durationSec": 8
+    },
+    "full": {
+      "mp4": "/media/enterprise-search/full.mp4"
+    },
+    "durationSec": 26.4,
+    "width": 1920,
+    "height": 1080,
+    "descriptions": "/media/enterprise-search/descriptions.vtt",
+    "chaptersVtt": "/media/enterprise-search/chapters.vtt",
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Answer with evidence",
+        "summary": "The expense question is answered from Expense policy §2.1, matching words highlighted."
+      },
+      {
+        "start": 3.9,
+        "title": "Another question",
+        "summary": "“Who approves a new supplier?” is answered from Supplier onboarding §2."
+      },
+      {
+        "start": 8.1,
+        "title": "Not enough evidence",
+        "summary": "A budget question matches 1 of 5 terms: the gate refuses and shows the closest passage."
+      },
+      {
+        "start": 13,
+        "title": "Ask your own",
+        "summary": "A typed question about forklift cards finds Warehouse safety §1."
+      },
+      {
+        "start": 20.3,
+        "title": "Inspect the ranking",
+        "summary": "The ranking table shows the query terms, both thresholds, scores and term coverage."
+      }
+    ],
+    "transcript": [
+      "Silent screen recording of the interactive reconstruction on this site, made on 2026-12-20 with sample data. Every frame is labelled “Reconstruction · Sample data”.",
+      "0:00 — Answer with evidence. The first sample question asks how many days are allowed to submit an expense claim. The ranker picks Expense policy §2.1 and shows the quoted passage with the matching words highlighted.",
+      "0:04 — Another question. For “Who approves a new supplier?” the answer comes from Supplier onboarding §2: Finance approves a new supplier only after procurement verifies the bank details by phone.",
+      "0:08 — Not enough evidence. Asked for the travel budget of a 2027 leadership offsite, the closest passage covers one of five question terms. The gate refuses to answer, shows that closest passage and explains why it fell short.",
+      "0:13 — Ask your own. A typed question, “How often are forklift cards renewed?”, finds Warehouse safety §1: cards are renewed every two years.",
+      "0:20 — Inspect the ranking. Inspect the ranking lists the stemmed query terms, the two thresholds and the top passages with their scores and term coverage."
+    ],
+    "note": "Recorded from the interactive demo on this site with fictional data; not production footage."
+  },
+  "inventory-operations": {
+    "kind": "reconstruction",
+    "title": "A duplicate goods receipt that does not double the stock",
+    "poster": "/media/inventory-operations/poster.jpg",
+    "posterWebp": "/media/inventory-operations/poster.webp",
+    "preview": {
+      "mp4": "/media/inventory-operations/preview.mp4",
+      "webm": "/media/inventory-operations/preview.webm",
+      "durationSec": 8
+    },
+    "full": {
+      "mp4": "/media/inventory-operations/full.mp4"
+    },
+    "durationSec": 20.2,
+    "width": 1920,
+    "height": 1080,
+    "descriptions": "/media/inventory-operations/descriptions.vtt",
+    "chaptersVtt": "/media/inventory-operations/chapters.vtt",
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Opening balance",
+        "summary": "The sample ledger starts with 40 reams on hand."
+      },
+      {
+        "start": 2.5,
+        "title": "First delivery",
+        "summary": "Receipt GRN-2207 (+24) is applied: 64 on hand."
+      },
+      {
+        "start": 6,
+        "title": "The same receipt again",
+        "summary": "GRN-2207 arrives again and is ignored: stock stays at 64, where a naive counter shows 88."
+      },
+      {
+        "start": 10.3,
+        "title": "Two at once",
+        "summary": "After a reset, two simultaneous deliveries of GRN-2207 are applied once."
+      },
+      {
+        "start": 16.3,
+        "title": "A different receipt",
+        "summary": "GRN-2208 (+10) has a new key, so stock rises to 74."
+      }
+    ],
+    "transcript": [
+      "Silent screen recording of the interactive reconstruction on this site, made on 2026-12-20 with sample data. Every frame is labelled “Reconstruction · Sample data”.",
+      "0:00 — Opening balance. The sample ledger opens with 40 reams of archival paper on hand.",
+      "0:03 — First delivery. Goods receipt GRN-2207 for 24 reams is delivered. Stock rises from 40 to 64 and the ledger records the receipt.",
+      "0:06 — The same receipt again. GRN-2207 is delivered a second time. The ledger recognises its key, records “Ignored duplicate” and leaves stock at 64. A counter without receipt keys would now read 88.",
+      "0:10 — Two at once. After a reset, two deliveries of GRN-2207 arrive together. They are serialised on the receipt key: one is applied (64), the other is ignored.",
+      "0:16 — A different receipt. GRN-2208 for 10 reams has a new key, so it is applied: 74 on hand."
+    ],
+    "note": "Recorded from the interactive demo on this site with fictional data; not production footage."
+  }
+}

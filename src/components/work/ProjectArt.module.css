@@ -1,0 +1,50 @@
+.frame {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #efe6d8;
+}
+.frame img,
+.frame picture {
+  width: 100%;
+  height: 100%;
+}
+.frame img {
+  object-fit: cover;
+}
+/* Dark theme: drawn illustrations move to a dark studio (--art-* tokens in
+   globals.css) so they belong to the page; photographs keep their light
+   studio inside a thin frame. */
+:global(:root[data-theme="dark"]) .frame {
+  outline: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  outline-offset: -1px;
+}
+:global(:root[data-theme="dark"]) .frame[data-art="illustration"] {
+  background: #262622;
+}
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme="light"])) .frame {
+    outline: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+    outline-offset: -1px;
+  }
+  :global(:root:not([data-theme="light"])) .frame[data-art="illustration"] {
+    background: #262622;
+  }
+}
+.svg {
+  width: 100%;
+  height: 100%;
+}
+.note {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 3px 6px;
+  background: rgba(255, 252, 245, 0.86);
+  color: #3b3d3a;
+}

@@ -1,0 +1,235 @@
+.page {
+  padding-top: 24px;
+}
+/* Single-column grids here pin their column to the container
+   (minmax(0, 1fr)): an implicit auto column would grow to its widest child's
+   minimum content, which pushed the page sideways at 180-200 CSS px. */
+.crumbs ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+}
+.crumbs li + li::before {
+  content: "/";
+  color: var(--muted);
+  margin-right: 8px;
+}
+.crumbs a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-weight: 600;
+}
+.crumbs [aria-current] {
+  color: var(--muted);
+}
+
+/* Opening: label, title and scoped outcome, with the story's own composition
+   of its verified figures beside them (stacked on phones). */
+.header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  padding: 12px 0 28px;
+}
+.headText {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  align-content: end;
+}
+.title {
+  font-size: clamp(36px, 9.6vw, 42px);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  font-weight: 760;
+  max-width: 15em;
+  text-wrap: balance;
+}
+.outcomeText {
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  max-width: 34em;
+  text-wrap: pretty;
+}
+@media (min-width: 768px) {
+  .title {
+    font-size: clamp(44px, 5.4vw, 76px);
+    line-height: 0.98;
+    letter-spacing: -0.05em;
+  }
+  .outcomeText {
+    font-size: clamp(19px, 1.6vw, 22px);
+  }
+}
+@media (min-width: 1024px) {
+  .header {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    column-gap: var(--gap);
+    align-items: end;
+    padding: 16px 0 36px;
+  }
+  .headOutcome {
+    align-self: end;
+  }
+}
+
+.media {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+@media (min-width: 1024px) {
+  .media {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    gap: var(--gap);
+    align-items: start;
+  }
+}
+.mediaSide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-content: start;
+}
+.facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.facts div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+.facts dd {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.body {
+  margin-top: 72px;
+  border-top: 1px solid var(--ink);
+}
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: 26px 0 30px;
+  border-bottom: 1px solid var(--rule);
+}
+@media (min-width: 1024px) {
+  .section {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: var(--gap);
+  }
+}
+.sectionHead {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  align-content: start;
+}
+.sectionTitle {
+  font-size: 22px;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  font-weight: 720;
+}
+.sectionBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  max-width: 44em;
+}
+.results {
+  display: grid;
+  gap: 8px;
+  padding-left: 1.1em;
+  font-weight: 600;
+}
+.results li::marker {
+  color: var(--accent-deco);
+}
+.note {
+  font-size: 14px;
+  color: var(--muted);
+}
+.tools {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tools li {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+}
+
+.end {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  padding-block: 72px var(--section-y);
+  border-top: 1px solid var(--rule);
+  margin-top: 24px;
+}
+@media (min-width: 1024px) {
+  .end {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--gap);
+    align-items: end;
+  }
+}
+.next {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  text-decoration: none;
+  padding: 20px 0;
+}
+.nextTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: clamp(30px, 3.6vw, 52px);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  font-weight: 740;
+}
+.next:hover .nextTitle {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.12em;
+}
+.endBook {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+.endBook p {
+  font-weight: 600;
+}
+
+/* A phone at 200% zoom (180-195 CSS px) and other very narrow windows: the
+   title and next-project link scale down until their longest word fits
+   (no change from 288px up), and may break inside a word only as a last resort. */
+@media (max-width: 359px) {
+  .title {
+    font-size: clamp(24px, 12.5vw, 36px);
+  }
+  .nextTitle {
+    font-size: clamp(22px, 11vw, 30px);
+    overflow-wrap: anywhere;
+  }
+}

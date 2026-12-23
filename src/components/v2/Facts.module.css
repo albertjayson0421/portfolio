@@ -1,0 +1,32 @@
+.list {
+  display: grid;
+  gap: 12px;
+  border-top: 1px solid var(--rule);
+  padding-top: 12px;
+}
+.list dt {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--muted);
+}
+.list dd {
+  margin: 2px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.stack {
+  list-style: none;
+  display: grid;
+  gap: 4px;
+}
+.group {
+  font-weight: 700;
+}
+.provenance {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

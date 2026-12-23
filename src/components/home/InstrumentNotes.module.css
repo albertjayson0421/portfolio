@@ -1,0 +1,82 @@
+.notes {
+  position: relative;
+  z-index: 2;
+  padding-block: 64px 24px;
+}
+.grid {
+  row-gap: 32px;
+}
+.head {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 12px;
+}
+.title {
+  font-size: 28px;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  font-weight: 720;
+  max-width: 16em;
+}
+.plates {
+  grid-column: 1 / -1;
+  list-style: none;
+  display: grid;
+  gap: 0;
+}
+.plate {
+  display: grid;
+  gap: 6px;
+  padding: 20px 0;
+  border-top: 1px solid var(--rule);
+}
+.plate h3 {
+  font-size: 24px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 720;
+}
+.plate p {
+  color: var(--muted);
+  max-width: 30em;
+}
+
+@media (min-width: 768px) {
+  .plates {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--gap);
+  }
+}
+
+@media (min-width: 1024px) {
+  .notes {
+    padding-block: 96px 48px;
+  }
+  .title {
+    font-size: 40px;
+  }
+}
+
+/*
+ * Scene mode: the instrument is pinned on the right while this section
+ * scrolls, so the notes sit in the left columns and take up scroll room.
+ * Together with the hero this is the ~180vh choreography distance.
+ */
+:global(:root[data-scene="live"]) .notes,
+:global(:root[data-scene="pending"]) .notes {
+  min-height: 82vh;
+}
+@media (min-width: 1024px) {
+  :global(:root[data-scene="live"]) .head,
+  :global(:root[data-scene="live"]) .plates,
+  :global(:root[data-scene="pending"]) .head,
+  :global(:root[data-scene="pending"]) .plates {
+    grid-column: 1 / span 5;
+  }
+  :global(:root[data-scene="live"]) .plates,
+  :global(:root[data-scene="pending"]) .plates {
+    grid-template-columns: 1fr;
+    margin-top: 12vh;
+    gap: 6vh;
+  }
+}

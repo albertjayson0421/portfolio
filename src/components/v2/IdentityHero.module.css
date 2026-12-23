@@ -1,0 +1,150 @@
+/* v2 identity (tokens.json v2: heroMobile 52/0.96, heroTablet 64/0.94,
+   heroDesktop 88/0.92, heroWide 96/0.92). */
+/* Phones (REVIEW.md v2, P2): a tighter first screen so the work section
+   follows promptly; sizes return to the design values from 768. */
+.hero {
+  padding-block: 28px 32px;
+  scroll-margin-top: var(--header-h);
+}
+.grid {
+  display: grid;
+  gap: 24px;
+}
+.identity,
+.side {
+  min-width: 0;
+}
+/* Phones: "Explore the work" and "Résumé" share a row when they fit. */
+.side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+.side > :not(.actions):not(.reach) {
+  flex: 1 0 100%;
+}
+/* 52px at 390 (tokens heroMobile), scaling down only on narrower or zoomed screens. */
+.name {
+  margin: 14px 0 14px;
+  font-size: clamp(28px, 13.4vw, 52px);
+  line-height: 0.96;
+  letter-spacing: -0.055em;
+  font-weight: 700;
+  overflow-wrap: break-word;
+}
+.name span {
+  display: block;
+}
+.role {
+  font-size: 16px;
+  line-height: 23px;
+  font-weight: 700;
+}
+.pitch {
+  margin-top: 12px;
+  font-size: 18px;
+  line-height: 27px;
+  max-width: 30em;
+}
+.proof {
+  margin-top: 16px;
+  padding-left: 12px;
+  border-left: 2px solid var(--accent-deco);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.bigline {
+  margin: -4px 0 6px;
+  font-size: 24px;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+  max-width: 15em;
+  text-wrap: balance;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.reach {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+/* Phones: the direct booking bar under the header already offers booking. */
+@media (max-width: 767px) {
+  .reach .booking {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding-block: 56px 48px;
+  }
+  .grid {
+    gap: 32px;
+  }
+  .side {
+    display: block;
+  }
+  .name {
+    font-size: 64px;
+    line-height: 0.94;
+    letter-spacing: -0.06em;
+  }
+  .bigline {
+    margin: 10px 0 20px;
+    font-size: 36px;
+    line-height: 1.06;
+    letter-spacing: -0.045em;
+  }
+  .reach {
+    margin-top: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    padding-block: 56px 56px;
+  }
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    align-items: end;
+  }
+  .identity {
+    grid-column: 1 / span 5;
+  }
+  .side {
+    grid-column: 6 / span 7;
+    padding-bottom: 6px;
+  }
+  .name {
+    font-size: 88px;
+    line-height: 0.92;
+    letter-spacing: -0.065em;
+  }
+  .role {
+    font-size: 18px;
+    line-height: 26px;
+  }
+  .pitch {
+    font-size: 20px;
+    line-height: 29px;
+  }
+  .bigline {
+    font-size: clamp(36px, 3.33vw, 48px);
+    max-width: 14em;
+  }
+}
+
+@media (min-width: 1600px) {
+  .name {
+    font-size: 96px;
+  }
+}

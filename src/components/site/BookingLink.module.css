@@ -1,0 +1,122 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  text-decoration: none;
+  font-weight: 650;
+  font-size: 15px;
+  line-height: 1.2;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  background: transparent;
+  transition:
+    background-color var(--ui-dur) var(--ease),
+    color var(--ui-dur) var(--ease);
+  white-space: nowrap;
+}
+.link:hover {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+.via {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-left: 8px;
+  border-left: 1px solid var(--rule);
+}
+.icon,
+.ext {
+  flex: none;
+}
+
+/* Header: compact, still clearly a button. */
+.header {
+  min-height: 44px;
+  font-size: 14px;
+}
+.header .via {
+  display: none;
+}
+@media (min-width: 1280px) {
+  .header .via {
+    display: inline;
+  }
+}
+
+/* Full-width bar shown under the header on small screens. */
+.bar {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  border-left: 0;
+  border-right: 0;
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+.bar:hover {
+  background: color-mix(in srgb, var(--ink) 86%, var(--bg));
+}
+.bar .via {
+  color: color-mix(in srgb, var(--bg) 78%, var(--ink));
+  border-left-color: color-mix(in srgb, var(--bg) 35%, transparent);
+}
+/* Very narrow (320px, or a phone at 200% zoom): the words wrap instead of
+   widening the page; "Google Calendar" stays in the accessible name. */
+@media (max-width: 359px) {
+  .link {
+    white-space: normal;
+  }
+  .via {
+    display: none;
+  }
+  .bar {
+    text-align: center;
+  }
+}
+
+/* Closing call to action. */
+.primary {
+  min-height: 56px;
+  padding: 0 24px;
+  font-size: 17px;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+.primary:hover {
+  background: color-mix(in srgb, var(--accent) 86%, var(--ink));
+}
+.primary .via {
+  color: color-mix(in srgb, var(--on-accent) 80%, var(--accent));
+  border-left-color: color-mix(in srgb, var(--on-accent) 40%, transparent);
+}
+
+.inline {
+  min-height: 48px;
+}
+
+.menu {
+  width: 100%;
+  justify-content: flex-start;
+  min-height: 52px;
+  background: var(--ink);
+  color: var(--bg);
+}
+.menu .via {
+  color: color-mix(in srgb, var(--bg) 78%, var(--ink));
+  border-left-color: color-mix(in srgb, var(--bg) 35%, transparent);
+}
+
+@media print {
+  .link {
+    border: 0;
+    padding: 0;
+  }
+}

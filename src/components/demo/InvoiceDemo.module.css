@@ -1,0 +1,926 @@
+/* ==========================================================================
+   02 / The test — invoice reconstruction
+   Desktop ≥1280: context 1–4, sheet 5–8, controls 9–12.
+   ========================================================================== */
+.demo {
+  position: relative;
+  z-index: 2;
+  padding-block: var(--section-y);
+  scroll-margin-top: var(--header-h);
+  border-top: 1px solid var(--rule);
+}
+
+.grid {
+  row-gap: 40px;
+  align-items: start;
+}
+.intro,
+.paperCol,
+.controls,
+.engineering {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.title {
+  margin: 14px 0 16px;
+  outline-offset: 6px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 17px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 6px 10px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+.badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-deco);
+}
+.context {
+  margin-top: 18px;
+  max-width: 32em;
+  text-wrap: pretty;
+}
+.howto {
+  margin-top: 20px;
+  padding-left: 1.2em;
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+@media (min-width: 768px) {
+  .paperCol {
+    grid-column: 1 / span 4;
+  }
+  .controls {
+    grid-column: 5 / span 4;
+  }
+}
+@media (min-width: 1024px) {
+  .intro {
+    grid-column: 1 / span 8;
+  }
+  .paperCol {
+    grid-column: 1 / span 6;
+  }
+  .controls {
+    grid-column: 7 / span 6;
+  }
+}
+/*
+ * Scene mode: the flying sheet slides *behind* the controls column instead of
+ * washing out its labels (light text on a light sheet in the dark theme).
+ */
+:global(:root[data-scene="live"]) .controls {
+  position: relative;
+  background: var(--bg);
+  box-shadow: 0 0 0 12px var(--bg);
+}
+
+@media (min-width: 1280px) {
+  .intro {
+    grid-column: 1 / span 4;
+    position: sticky;
+    top: calc(var(--header-h) + 32px);
+  }
+  .paperCol {
+    grid-column: 5 / span 4;
+  }
+  .controls {
+    grid-column: 9 / span 4;
+  }
+}
+
+/*
+ * Two-column layouts: the invoice stays in view while you work down the
+ * controls column (result, correction, history, "Show the engineering"), so
+ * the source never scrolls away from its consequence and no column is left
+ * empty. Sticky within its row: it releases before the engineering diagram.
+ * The scene measures the sheet before it can stick (p ≤ 1 = row top below
+ * the header), so the landing is unaffected.
+ */
+@media (min-width: 768px) and (min-height: 700px) {
+  .paperCol {
+    position: sticky;
+    top: calc(var(--header-h) + 32px);
+    align-self: start;
+  }
+}
+
+/* ---- The sheet ---------------------------------------------------------- */
+.paperWrap {
+  position: relative;
+}
+
+.paper {
+  position: relative;
+  isolation: isolate;
+  background: var(--paper);
+  color: var(--paper-ink);
+  font-size: 16px;
+  line-height: 1.45;
+  opacity: var(--sheet-reveal, 1);
+}
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  box-shadow:
+    0 1px 1px rgba(23, 24, 21, 0.06),
+    0 14px 34px -14px var(--shadow),
+    0 2px 10px -4px rgba(23, 24, 21, 0.1);
+  opacity: var(--sheet-shadow, 1);
+  pointer-events: none;
+}
+.paper[data-rejected] .paperInner {
+  background:
+    repeating-linear-gradient(-45deg, transparent 0 14px, rgba(167, 45, 23, 0.05) 14px 15px);
+}
+
+.paperInner {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  height: 100%;
+  padding: 22px 20px;
+  opacity: var(--sheet-ink, 1);
+}
+@media (min-width: 1024px) {
+  .paper {
+    /* Same aspect as the procedural sheet, so the hand-off lands exactly. */
+    aspect-ratio: 3 / 4;
+  }
+  .paperInner {
+    padding: 28px;
+  }
+}
+
+.paperHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--paper-rule);
+}
+.docType {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 17px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding-top: 8px;
+}
+
+.field {
+  position: relative;
+  padding: 6px 8px;
+  margin: -8px -10px;
+  border: 2px solid transparent;
+  transition: border-color var(--ui-dur) var(--ease);
+  scroll-margin-top: calc(var(--header-h) + 32px);
+}
+.field:focus {
+  outline: none;
+}
+.field:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 6px;
+}
+.field[data-state] {
+  border-color: var(--paper-accent);
+}
+.field[data-selected] {
+  outline: 2px dashed var(--paper-ink);
+  outline-offset: 4px;
+}
+.fieldLabel {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 17px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--paper-muted);
+}
+.fieldValue {
+  display: block;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.flag,
+.selTag {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 6px;
+  margin-right: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 5px 7px;
+}
+.flag {
+  background: var(--paper-accent);
+  color: #fff;
+}
+.selTag {
+  border: 1px solid var(--paper-ink);
+  color: var(--paper-ink);
+  background: var(--paper);
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  font-size: 15px;
+}
+.meta div {
+  display: grid;
+  grid-template-columns: 5.5em 1fr;
+  gap: 8px;
+}
+.meta dt {
+  color: var(--paper-muted);
+}
+.meta dd {
+  font-weight: 550;
+}
+
+.linesField {
+  margin-block: 0;
+}
+.lines {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+.lines th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--paper-muted);
+  padding: 0 0 8px;
+  border-bottom: 1px solid var(--paper-rule);
+}
+.lines th:last-child,
+.lines td:last-child {
+  text-align: right;
+}
+.lines td {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--paper-rule);
+  vertical-align: top;
+}
+.item {
+  display: block;
+  font-weight: 600;
+}
+.calc {
+  display: block;
+  color: var(--paper-muted);
+  font-size: 15px;
+}
+
+.totalRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  column-gap: 12px;
+  margin-top: 2px;
+}
+.totalLabel {
+  font-weight: 650;
+}
+.totalValue {
+  font-size: 24px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+.totalRow .flag,
+.totalRow .selTag {
+  order: 3;
+}
+.lineSum {
+  color: var(--paper-accent);
+  font-weight: 650;
+  font-size: 15px;
+  text-align: right;
+  margin-top: -6px;
+}
+
+.paperFoot {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--paper-rule);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.04em;
+  color: var(--paper-muted);
+}
+
+/* Registration marks where the scene's sheet lands (scene mode only). */
+.marks {
+  position: absolute;
+  inset: -12px;
+  pointer-events: none;
+  opacity: var(--sheet-marks, 0);
+  --m: var(--accent-deco);
+  background:
+    linear-gradient(var(--m), var(--m)) left top / 18px 2px no-repeat,
+    linear-gradient(var(--m), var(--m)) left top / 2px 18px no-repeat,
+    linear-gradient(var(--m), var(--m)) right top / 18px 2px no-repeat,
+    linear-gradient(var(--m), var(--m)) right top / 2px 18px no-repeat,
+    linear-gradient(var(--m), var(--m)) left bottom / 18px 2px no-repeat,
+    linear-gradient(var(--m), var(--m)) left bottom / 2px 18px no-repeat,
+    linear-gradient(var(--m), var(--m)) right bottom / 18px 2px no-repeat,
+    linear-gradient(var(--m), var(--m)) right bottom / 2px 18px no-repeat;
+}
+
+/* ---- Controls ------------------------------------------------------------ */
+.choice {
+  border: 0;
+  margin: 0 0 22px;
+  padding: 0;
+  min-width: 0;
+}
+.choice legend {
+  font-weight: 650;
+  font-size: 16px;
+  margin-bottom: 8px;
+  padding: 0;
+}
+.segments {
+  display: flex;
+  border: 1px solid var(--line);
+}
+.segment {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.segment + .segment {
+  border-left: 1px solid var(--line);
+}
+.segment input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.segment span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 0 10px;
+  font-weight: 650;
+  text-align: center;
+  transition:
+    background-color var(--ui-dur) var(--ease),
+    color var(--ui-dur) var(--ease);
+}
+.segment small {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 600;
+  opacity: 0.8;
+}
+.segment input:checked + span {
+  background: var(--ink);
+  color: var(--bg);
+}
+.segment input:focus-visible + span {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.hint {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.actions :global(.button--primary) {
+  flex: 1 1 auto;
+}
+
+.result {
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 2px solid var(--ink);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  min-height: 132px;
+  align-content: start;
+}
+.result[data-route="review"],
+.result[data-route="hold"],
+.result[data-route="reject"] {
+  border-top-color: var(--accent);
+}
+.statusLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+.result[data-route="review"] .statusLabel,
+.result[data-route="hold"] .statusLabel,
+.result[data-route="reject"] .statusLabel {
+  color: var(--accent);
+}
+.reasons {
+  list-style: none;
+  display: grid;
+  gap: 4px;
+  font-weight: 600;
+}
+.reasons li::before {
+  content: "— ";
+  color: var(--accent);
+}
+.next {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* "View highlighted total" — only where the sheet is not beside the controls. */
+.toSource {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 4px;
+}
+.toSource a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-weight: 650;
+  font-size: 15px;
+}
+@media (min-width: 1024px) {
+  .toSource {
+    display: none;
+  }
+}
+
+.review {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.reviewTitle {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 17px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.reviewLabel {
+  font-weight: 600;
+  font-size: 15px;
+}
+.reviewRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.input {
+  min-height: 48px;
+  width: 9em;
+  max-width: 100%;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-size: 18px;
+  font-weight: 650;
+  border-radius: 0;
+}
+.input[aria-invalid="true"] {
+  border: 2px solid var(--accent);
+}
+.error {
+  color: var(--accent);
+  font-weight: 650;
+  font-size: 15px;
+}
+.linkButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  vertical-align: middle;
+}
+
+.history {
+  margin-top: 28px;
+}
+.empty {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.events {
+  list-style: none;
+  display: grid;
+  gap: 2px;
+  margin-top: 8px;
+  max-height: 340px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.event {
+  display: grid;
+  grid-template-columns: 14px auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.event:hover {
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+}
+.event[aria-pressed="true"] {
+  border: 2px solid var(--ink);
+  padding: 8px 9px;
+  background: var(--surface);
+}
+.event[aria-pressed="true"] .evText::after {
+  content: " · selected";
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
+.evGlyph {
+  font-family: var(--font-mono);
+  font-weight: 800;
+}
+.event[data-status="fail"] .evGlyph {
+  color: var(--accent);
+}
+.evRun {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.evText {
+  overflow-wrap: anywhere;
+}
+
+.engToggle {
+  margin-top: 24px;
+  width: 100%;
+}
+
+/* ---- Engineering view --------------------------------------------------- */
+/* Own normal-flow region after the demo row: nothing sticky can overlap it,
+   and anchor/focus jumps land below the persistent header. */
+.engineering {
+  position: relative;
+  margin-top: 48px;
+  border-top: 1px solid var(--rule);
+  padding-top: 36px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+.engineering :is(h3, h4) {
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+.engHead {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.engTitle {
+  font-size: 30px;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  font-weight: 720;
+}
+.engSelected {
+  font-size: 16px;
+  max-width: 60em;
+}
+.engSelected :global(.label) {
+  margin-right: 8px;
+}
+
+.diagram {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr) 56px minmax(0, 1fr);
+  grid-template-rows: auto repeat(3, 1fr);
+}
+.colHead {
+  grid-row: 1;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--muted);
+  padding-bottom: 8px;
+}
+.diagram [data-col="1"] {
+  grid-column: 1;
+}
+.diagram [data-col="2"] {
+  grid-column: 2;
+}
+.diagram [data-col="3"] {
+  grid-column: 3;
+}
+.diagram [data-col="4"] {
+  grid-column: 4;
+}
+.diagram [data-col="5"] {
+  grid-column: 5;
+}
+.node[data-row="2"] {
+  grid-row: 2;
+}
+.node[data-row="3"] {
+  grid-row: 3;
+}
+.node[data-row="4"] {
+  grid-row: 4;
+}
+.connector {
+  grid-row: 2 / 5;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.node {
+  margin-block: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  align-content: start;
+}
+.node[data-active] {
+  border: 2px solid var(--ink);
+  padding: 11px 13px;
+  background: var(--surface);
+}
+.nodeName {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 16px;
+}
+.nodeTag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 4px 6px;
+  border: 1px solid currentColor;
+}
+.nodeDetail {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.nodeNote {
+  font-size: 15px;
+}
+.edge {
+  stroke: var(--line);
+  stroke-width: 1;
+  opacity: 0.55;
+}
+.edgeActive {
+  stroke: var(--accent-deco);
+  stroke-width: 2.5;
+}
+
+.engNotes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+.engNotes > div {
+  display: grid;
+  gap: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+.engNotes p {
+  font-size: 15px;
+  line-height: 1.55;
+}
+@media (min-width: 768px) {
+  .engNotes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gap);
+  }
+}
+@media (min-width: 1280px) {
+  .engNotes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.disclaimer {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Small screens: show the selected path as three stacked boxes. */
+@media (max-width: 767px) {
+  .diagram {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+  .diagram > * {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+  }
+  .connector {
+    display: none;
+  }
+  .colHead {
+    padding-top: 12px;
+  }
+  .diagram[data-has-selection="true"] .node:not([data-active]) {
+    display: none;
+  }
+  /* A column with nothing selected (e.g. an edit event has no rule) keeps its nodes. */
+  .diagram[data-has-selection="true"]:not(:has(.node[data-col="1"][data-active])) .node[data-col="1"],
+  .diagram[data-has-selection="true"]:not(:has(.node[data-col="3"][data-active])) .node[data-col="3"],
+  .diagram[data-has-selection="true"]:not(:has(.node[data-col="5"][data-active])) .node[data-col="5"] {
+    display: grid;
+  }
+}
+
+/* Phones: keep the sheet, its consequence and the next action close together. */
+@media (max-width: 767px) {
+  .grid {
+    row-gap: 28px;
+  }
+  .paperInner {
+    gap: 14px;
+    padding: 18px 16px;
+  }
+  .paperHead {
+    padding-bottom: 10px;
+  }
+  .meta {
+    gap: 4px;
+  }
+  .lines td {
+    padding: 8px 0;
+  }
+  .choice {
+    margin-bottom: 14px;
+  }
+  .hint {
+    margin-top: 6px;
+  }
+  .result {
+    margin-top: 16px;
+    padding-top: 12px;
+    min-height: 0;
+  }
+  .statusLabel {
+    font-size: 20px;
+  }
+  .review {
+    margin-top: 10px;
+    padding: 12px;
+    gap: 8px;
+  }
+  .history {
+    margin-top: 20px;
+  }
+  .events {
+    max-height: 264px;
+  }
+  .engineering {
+    margin-top: 36px;
+  }
+}
+
+/* Under 360px (a phone at 200% zoom is 180-195 CSS px): each invoice detail's
+   label sits above its value, the sheet's margins tighten, and the
+   engineering title shrinks until its longest word fits. */
+@media (max-width: 359px) {
+  .engTitle {
+    font-size: clamp(22px, 11vw, 30px);
+  }
+  .paperInner {
+    padding: 16px 12px;
+  }
+  .meta div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  /* A highlighted field keeps 4px of paper outside its frame. */
+  .field {
+    margin-inline: -8px;
+    padding-inline: 6px;
+  }
+  /* Line items: slightly smaller, with a gap between the wrapping item name
+     and its amount (at 180px they otherwise need 128px of a 116px box). */
+  .lines {
+    font-size: 14px;
+  }
+  .calc {
+    font-size: 13px;
+  }
+  .lines th + th,
+  .lines td + td {
+    padding-left: 8px;
+  }
+  /* The two choices stack, so each option keeps its label on one line. */
+  .segments {
+    flex-direction: column;
+  }
+  .segment + .segment {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  /* Event history: the run sits above the event, which gets the full width. */
+  .event {
+    grid-template-columns: 14px minmax(0, 1fr);
+    row-gap: 2px;
+  }
+  .evGlyph {
+    grid-row: 1 / span 2;
+  }
+  .evRun,
+  .evText {
+    grid-column: 2;
+  }
+}

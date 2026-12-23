@@ -1,0 +1,55 @@
+.section {
+  padding-block: 24px var(--section-y);
+  scroll-margin-top: var(--header-h);
+}
+.bar {
+  display: grid;
+  gap: 6px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--ink);
+}
+/* Phones stack the title and "View rundown" (REVIEW.md v2, P2); side by side from 768. */
+.barRow {
+  justify-items: start;
+  gap: 4px;
+}
+@media (min-width: 768px) {
+  .barRow {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 6px 24px;
+  }
+}
+.title {
+  font-size: 34px;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+.empty {
+  display: grid;
+  gap: 8px;
+  padding: 24px 0 48px;
+}
+.emptyLine {
+  font-size: 22px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  max-width: 28em;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+@media (min-width: 1024px) {
+  .title {
+    font-size: 48px;
+    line-height: 1.02;
+  }
+  .emptyLine {
+    font-size: 28px;
+  }
+}

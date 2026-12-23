@@ -1,0 +1,137 @@
+/*
+ * Thin chapter index at the far left on wide screens. Compact enough (≈26px)
+ * to stay clear of the 64px content margin; the current (or focused) chapter is
+ * named beside the numbers; permanent labels from 1840px, where the margin is wide.
+ */
+.rail {
+  display: none;
+}
+
+@media (min-width: 1280px) and (min-height: 560px) {
+  .rail {
+    display: flex;
+    position: fixed;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 40;
+    gap: 8px;
+  }
+}
+
+.track {
+  position: relative;
+  width: 2px;
+  background: var(--rule);
+  align-self: stretch;
+  margin-block: 12px;
+}
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--accent-deco);
+  transform-origin: top;
+  transform: scaleY(0);
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.list {
+  list-style: none;
+  display: grid;
+}
+.current {
+  /* Fixed length so the centred rail never shifts as the name changes. */
+  height: 84px;
+  overflow: hidden;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-left: 4px;
+  white-space: nowrap;
+}
+
+.link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  min-width: 22px;
+  text-decoration: none;
+  color: var(--muted);
+}
+.num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.link[aria-current="location"] {
+  color: var(--ink);
+}
+.link[aria-current="location"] .num {
+  font-weight: 800;
+}
+/* Active tick across the progress track. */
+.link[aria-current="location"]::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 50%;
+  width: 8px;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--accent-deco);
+}
+
+.lbl {
+  position: absolute;
+  left: 100%;
+  margin-left: 8px;
+  padding: 4px 8px;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-4px);
+  transition:
+    opacity var(--ui-dur) var(--ease),
+    transform var(--ui-dur) var(--ease);
+}
+.current[data-peek="true"] {
+  color: var(--accent);
+}
+
+@media (min-width: 1840px) {
+  .rail {
+    left: 28px;
+  }
+  .current {
+    display: none;
+  }
+  .lbl {
+    position: static;
+    opacity: 1;
+    transform: none;
+    background: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    color: inherit;
+    font-weight: 550;
+  }
+}

@@ -1,0 +1,249 @@
+.page {
+  padding-block: 32px var(--section-y);
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+:global(html:not(.js)) .toolbar :global(.needs-js) {
+  display: none;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+@media (min-width: 1100px) {
+  .layout {
+    grid-template-columns: minmax(0, 820px) minmax(200px, 260px);
+    gap: 48px;
+    align-items: start;
+  }
+  .index {
+    order: 2;
+    position: sticky;
+    top: calc(var(--header-h) + 32px);
+  }
+}
+/* Screen-only contents: a link row on phones, a sticky index on desktop. */
+.index {
+  display: grid;
+  gap: 8px;
+  font-size: 15px;
+}
+.index ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  padding: 0;
+}
+.index ol ol {
+  display: none;
+}
+.index a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 600;
+}
+@media (min-width: 1100px) {
+  .index > ol {
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--ink);
+  }
+  .index > ol > li {
+    border-bottom: 1px solid var(--rule);
+  }
+  .index ol ol {
+    display: grid;
+    padding: 0 0 8px 14px;
+  }
+  .index ol ol a {
+    min-height: 36px;
+    font-weight: 500;
+    font-size: 14px;
+  }
+}
+.indexDates {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+.resume h2,
+.resume h3 {
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+.resume {
+  max-width: 820px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  padding: clamp(20px, 5vw, 56px);
+  font-size: 16px;
+  line-height: 1.55;
+}
+.head {
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--ink);
+}
+.name {
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  font-weight: 760;
+}
+.role {
+  margin-top: 6px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.contact {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 12px;
+  font-size: 15px;
+}
+.contact a {
+  overflow-wrap: anywhere;
+}
+.printOnly {
+  display: none;
+}
+.block {
+  padding-top: 24px;
+}
+.h2 {
+  font-size: 13px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+.role2 + .role2 {
+  margin-top: 20px;
+}
+.roleHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 16px;
+  align-items: baseline;
+}
+.h3 {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.dates {
+  font-size: 14px;
+  color: var(--muted);
+}
+.bullets {
+  margin-top: 8px;
+  padding-left: 1.1em;
+  display: grid;
+  gap: 4px;
+  font-size: 15px;
+}
+.skills {
+  display: grid;
+  gap: 8px;
+  font-size: 15px;
+}
+.skills div {
+  display: grid;
+  gap: 2px;
+}
+@media (min-width: 768px) {
+  .skills div {
+    grid-template-columns: 12em minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+.skills dt {
+  font-weight: 700;
+}
+.skills dd {
+  margin: 0;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 14mm 16mm;
+  }
+  .page {
+    padding: 0;
+    max-width: none;
+  }
+  .resume {
+    border: 0;
+    padding: 0;
+    max-width: none;
+    background: #fff;
+    color: #000;
+    font-size: 10.5pt;
+    line-height: 1.4;
+  }
+  .name {
+    font-size: 22pt;
+  }
+  .role {
+    font-size: 12pt;
+  }
+  .contact {
+    font-size: 9.5pt;
+  }
+  .printOnly {
+    display: list-item;
+    list-style: none;
+  }
+  .contact a {
+    color: #000;
+    text-decoration: none;
+  }
+  .bullets,
+  .skills {
+    font-size: 9.5pt;
+  }
+  /* Long roles may continue on the next page (avoiding a break inside a
+     whole role left page 1 mostly empty); a role's heading stays with its
+     first bullet and no bullet or skill row is split. */
+  .roleHead {
+    break-inside: avoid;
+    break-after: avoid;
+  }
+  .bullets li,
+  .skills div {
+    break-inside: avoid;
+  }
+  .h2,
+  .h3 {
+    break-after: avoid;
+  }
+  .resume p,
+  .resume li {
+    orphans: 3;
+    widows: 3;
+  }
+}
+
+/* Under 360px (a phone at 200% zoom is 180-195 CSS px): a slimmer sheet
+   margin, and the name shrinks until its longest word fits. */
+@media (max-width: 359px) {
+  .resume {
+    padding: 14px;
+  }
+  .name {
+    font-size: clamp(22px, 12.5vw, 30px);
+  }
+}

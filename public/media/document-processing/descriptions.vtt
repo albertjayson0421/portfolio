@@ -1,0 +1,22 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.200
+1 · Run validation on the clean sheet. The sample invoice lists 3 × ₱1,200 and 2 × ₱450 with a printed total of ₱4,500. Run validation recomputes the lines (₱4,500), checks the invoice ID against the processed register, and reports “Ready to approve”.
+
+2
+00:00:05.200 --> 00:00:11.400
+2 · Change the printed total to ₱4,950 and run again. The printed total is switched to ₱4,950. On the next run the total check fails: printed ₱4,950, expected ₱4,500, difference ₱450. The printed total on the sheet gets a red border and a “Needs review” label, and the invoice is paused for review.
+
+3
+00:00:11.400 --> 00:00:19.200
+3 · Show the engineering: source field → rule → next step. Show the engineering opens a diagram synchronized with the event history. The failed total check is selected: source field “Printed total”, rule “Total matches”, next step “Review”. The panel also says which parts are sample data and which checks actually run.
+
+4
+00:00:19.200 --> 00:00:25.100
+4 · Correct the value as a reviewer, then rerun. In the reviewer correction field the total is corrected to 4,500 and the same checks run again. Both pass and the invoice is ready to approve.
+
+5
+00:00:25.100 --> 00:00:34.530
+5 · Reuse an invoice ID that was already processed. The invoice ID is switched to INV-0417, which the sample register lists as processed on 12 Nov 2026. Although the totals match, the duplicate check puts the invoice on hold. The reviewer rejects it, so nothing is paid twice.
+
